@@ -1,0 +1,309 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Veon，我们都在 — 你、队友和 AI 的群聊</title>
+  <meta name="description" content="在 Veon，你在，队友在，AI 也在。把各自聊到一半的 Codex、Cursor 等会话带进同一个群，让 Agent 直接讨论，你们随时接话，一起做决定。">
+  <meta property="og:site_name" content="Veon">
+  <meta property="og:title" content="Veon，我们都在">
+  <meta property="og:description" content="你在，队友在，AI 也在。把各自聊到一半的 Agent 会话拉进群，接着聊。">
+  <meta name="theme-color" content="#09090b">
+  <link rel="icon" type="image/svg+xml" href="./assets/veon.svg">
+  <link rel="preload" as="image" href="./assets/confluence.webp">
+  <link rel="stylesheet" href="./styles.css?v=veon-1">
+  <script defer src="./releases.js?v=veon-1"></script>
+  <script defer src="./app.js?v=veon-1"></script>
+</head>
+<body id="top">
+  <svg class="symbols" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+    <symbol id="arrow" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></symbol>
+    <symbol id="out" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></symbol>
+    <symbol id="globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.6"/><ellipse cx="12" cy="12" rx="4.5" ry="9.6"/><path d="M2.5 12h19"/></symbol>
+    <symbol id="play" viewBox="0 0 24 24"><path d="M7 4.9a1 1 0 0 1 1.5-.9l12 7.2a1 1 0 0 1 0 1.6L8.5 20a1 1 0 0 1-1.5-.9Z" stroke="none" fill="currentColor"/></symbol>
+    <symbol id="pause" viewBox="0 0 24 24"><path d="M8 6v12m8-12v12" stroke-width="3.5"/></symbol>
+    <symbol id="menu" viewBox="0 0 24 24"><path d="M3 8h18M3 16h18"/></symbol>
+    <symbol id="close" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></symbol>
+    <symbol id="hash" viewBox="0 0 24 24"><path d="M5 8h16M3 16h16M10 3 6 21M18 3l-4 18"/></symbol>
+    <symbol id="plus" viewBox="0 0 24 24"><path d="M12 4v16M4 12h16"/></symbol>
+    <symbol id="check" viewBox="0 0 24 24"><path d="m4.5 12.5 5 5 10-11"/></symbol>
+    <symbol id="panel" viewBox="0 0 24 24"><rect x="2.5" y="4" width="19" height="16" rx="3"/><path d="M9 4v16"/></symbol>
+    <symbol id="icon-expand" viewBox="0 0 24 24"><path d="M4 10V4h6m4 0h6v6m0 4v6h-6m-4 0H4v-6"/></symbol>
+    <symbol id="refresh" viewBox="0 0 24 24"><path d="M3 11a9 9 0 1 1 2 7M3 4v7h7"/></symbol>
+    <symbol id="file" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8zM14 2v6h6M8 12h8m-8 4h6"/></symbol>
+    <symbol id="layers" viewBox="0 0 24 24"><path d="m2 7 10-5 10 5-10 5ZM2 12l10 5 10-5M2 17l10 5 10-5"/></symbol>
+    <symbol id="link" viewBox="0 0 24 24"><path d="m9 15 6-6m-3.5-3 2.1-2.1a4.6 4.6 0 0 1 6.5 6.5L18 12.5M6 11.5l-2.1 2.1a4.6 4.6 0 0 0 6.5 6.5l2.1-2.1"/></symbol>
+    <symbol id="people" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2 20v-1a5 5 0 0 1 5-5h4a5 5 0 0 1 5 5v1m0-15.5a3.5 3.5 0 0 1 0 7m2 3a5 5 0 0 1 4 5"/></symbol>
+    <symbol id="chat" viewBox="0 0 24 24"><path d="M20 13a7 7 0 0 1-7 6H8l-5 3V10a7 7 0 0 1 7-7h3a7 7 0 0 1 7 7Z"/><path d="M8 9h7m-7 4h4"/></symbol>
+  </svg>
+
+  <header class="nav" id="localnav">
+    <div class="nav-inner wrap">
+      <a class="brand" href="#top" aria-label="Veon"><img src="./assets/veon.svg" alt="" width="40" height="28">Veon</a>
+      <nav class="nav-links" id="navLinks" aria-label="主导航" data-label="Main navigation">
+        <a href="#sandbox" data-en="Playground">互动体验</a>
+        <a href="#pillars" data-en="How it works">工作原理</a>
+        <a href="#contrast" data-en="Compare">产品对比</a>
+        <a href="#faq" data-en="FAQ">常见问题</a>
+      </nav>
+      <div class="nav-actions">
+        <div class="lang-switch" role="group" aria-label="选择语言" data-label="Language">
+          <svg class="icon" aria-hidden="true"><use href="#globe"/></svg>
+          <button type="button" data-lang="zh-CN" aria-label="中文" aria-pressed="true">中</button>
+          <span aria-hidden="true">/</span>
+          <button type="button" data-lang="en" aria-label="English" aria-pressed="false">EN</button>
+        </div>
+        <span class="release-slot" data-release-slot="nav"></span>
+        <a href="#sandbox" class="nav-cta prelaunch-only"><span data-en="Try Veon">体验 Veon</span><svg class="icon" aria-hidden="true"><use href="#out"/></svg></a>
+        <button class="icon-btn mobile-menu" aria-expanded="false" aria-controls="navLinks" aria-label="主菜单" data-label="Menu"><svg class="icon"><use href="#menu"/></svg></button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="hero-intro wrap">
+        <div class="intro-label">
+          <span class="signal warm"></span><span>H2H</span><span class="join">+</span><span>A2A</span><span class="signal cool"></span>
+        </div>
+        <h1 id="heroTitle">
+          <span class="zh"><em>Veon</em><span class="comma">，</span><span class="phrase">我们都在</span></span>
+          <span class="en"><em>Veon.</em> <span class="phrase">We’re all here.</span></span>
+        </h1>
+        <p class="hero-desc">
+          <span class="zh">把你和队友聊到一半的 AI 会话拉进群，<span class="phrase">让 Agent 带着各自的上下文直接对话。</span></span>
+          <span class="en">Bring your team’s ongoing AI sessions into one group chat. Your agents compare notes. You decide together.</span>
+        </p>
+        <div class="actions">
+          <span class="release-slot" data-release-slot="hero"></span>
+          <a href="#sandbox" class="btn btn-primary prelaunch-only"><span data-en="Try the group chat">体验群聊</span><svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></a>
+          <a href="#stage" class="btn btn-secondary" id="watch"><svg class="icon" aria-hidden="true"><use href="#play"/></svg><span data-en="Watch demo">观看演示</span></a>
+        </div>
+      </div>
+
+      <div class="product">
+        <div class="confluence" aria-hidden="true"></div>
+        <div id="sandbox" class="demo-mount" tabindex="-1">
+          <div class="window" id="demo" role="region" aria-label="Veon 群聊互动演示" data-label="Veon group chat demo">
+            <div class="window-bar">
+              <div class="side-bar">
+                <div class="lights" aria-hidden="true"><i></i><i></i><i></i></div>
+                <button class="icon-btn side-toggle" aria-label="切换侧栏" data-label="Toggle sidebar" aria-expanded="true" aria-controls="sidebar"><svg class="icon"><use href="#panel"/></svg></button>
+              </div>
+              <div class="room-bar">
+                <h2><svg class="icon" aria-hidden="true"><use href="#hash"/></svg><span id="roomName">接口联调</span></h2>
+                <span class="room-state"><i class="dot"></i><span id="roomStatus"></span></span>
+                <button class="roster" id="roster" aria-label="查看成员与会话" data-label="View members and sessions" aria-haspopup="dialog"></button>
+                <span class="bar-divider"></span>
+                <button class="icon-btn" id="expand" aria-label="放大演示" data-label="Expand demo" aria-haspopup="dialog"><svg class="icon"><use href="#icon-expand"/></svg></button>
+              </div>
+            </div>
+            <aside class="sidebar" id="sidebar">
+              <p class="side-heading" data-en="Group chats">群聊</p>
+              <div class="scenarios" role="group" aria-label="切换演示场景" data-label="Choose a demo scenario">
+                <button data-scenario="api" aria-pressed="true"><svg class="icon" aria-hidden="true"><use href="#hash"/></svg><span data-en="API review">接口联调</span></button>
+                <button data-scenario="perf" aria-pressed="false"><svg class="icon" aria-hidden="true"><use href="#hash"/></svg><span data-en="Latency">性能排查</span></button>
+                <button data-scenario="product" aria-pressed="false"><svg class="icon" aria-hidden="true"><use href="#hash"/></svg><span data-en="Onboarding">产品讨论</span></button>
+              </div>
+              <div class="side-heading session-heading">
+                <span data-en="Local sessions">本地会话</span>
+                <button class="icon-btn" id="manage" aria-label="接入或移除本地会话" data-label="Manage local sessions" aria-haspopup="dialog"><svg class="icon"><use href="#plus"/></svg></button>
+              </div>
+              <div class="sessions" id="sessions"></div>
+              <div class="profile"><img src="./assets/lin.svg" width="28" height="28" alt=""><span data-en="Lin Xi">林夕</span><span class="you" data-en="(you)">（你）</span><i class="dot"></i></div>
+            </aside>
+            <div class="room">
+              <div class="feed" id="feed" role="log" aria-label="群聊消息" data-label="Group messages"></div>
+              <div class="composer">
+                <form id="decision">
+                  <label for="draft"><svg class="icon" aria-hidden="true"><use href="#chat"/></svg><span data-en="Your decision">你的决定</span></label>
+                  <textarea id="draft" rows="1" required maxlength="400"></textarea>
+                  <button class="btn btn-primary" id="approve"><span data-en="Send &amp; sync">发送并同步</span><svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></button>
+                </form>
+                <div class="receipt" id="result" hidden>
+                  <svg class="icon" aria-hidden="true"><use href="#check"/></svg><span role="status" id="receiptText"></span>
+                  <button id="replay"><svg class="icon" aria-hidden="true"><use href="#refresh"/></svg><span data-en="Replay">重新演示</span></button>
+                </div>
+                <button id="connect" class="btn btn-primary" aria-haspopup="dialog" hidden><svg class="icon" aria-hidden="true"><use href="#link"/></svg><span data-en="Choose sessions">选择接入的会话</span></button>
+              </div>
+            </div>
+            <noscript>请启用 JavaScript 体验模拟群聊。</noscript>
+          </div>
+        </div>
+        <p class="demo-note" data-en="Interactive demo with sample sessions. No access to your local data.">互动演示使用示例会话，不会读取你的本地数据。</p>
+      </div>
+      <div class="integrations wrap" aria-label="演示中的 Agent" data-label="Agents in this demo">
+        <span><img src="./assets/agents/codex.svg" width="28" height="28" alt="">Codex</span>
+        <span><img src="./assets/agents/cursor.svg" width="25" height="25" alt="">Cursor</span>
+        <span><img src="./assets/agents/claudecode.svg" width="29" height="29" alt="">Claude Code</span>
+        <span><img src="./assets/agents/antigravity.svg" width="26" height="26" alt="">Antigravity</span>
+      </div>
+    </section>
+
+    <section class="process section" id="pillars" aria-labelledby="processTitle">
+      <div class="wrap narrow" id="stage">
+        <div class="section-head">
+          <p class="kicker" data-en="How it works">工作原理</p>
+          <h2 id="processTitle" data-en="Pick up where you both left off.">聊到一半的会话，进群接着聊。</h2>
+        </div>
+        <div class="story">
+          <div class="chapters" role="group" aria-label="演示步骤" data-label="Demo steps">
+            <button class="chapter" data-step="0" aria-pressed="true">
+              <span class="step-num">01</span><span class="step-name" data-en="Start with existing sessions">选择已有会话</span>
+              <span class="step-copy" data-en="Lin is tracing server limits in Antigravity. Zhou is testing reconnects in Codex. Each has half the picture.">林夕用 Antigravity 排查服务端限流，周明用 Codex 调试客户端重连。两边各有一半线索。</span>
+            </button>
+            <button class="chapter" data-step="1" aria-pressed="false">
+              <span class="step-num">02</span><span class="step-name" data-en="Join the same room">把会话拉进群</span>
+              <span class="step-copy" data-en="Each teammate reviews a short summary before sharing it with the group. The rest of the conversation stays private.">两人各自确认要分享的摘要，再将会话接入同一个群。完整对话留在本地。</span>
+            </button>
+            <button class="chapter" data-step="2" aria-pressed="false">
+              <span class="step-num">03</span><span class="step-name" data-en="Let the agents compare notes">让 Agent 直接讨论</span>
+              <span class="step-copy" data-en="The agents compare what the server sends with what the client expects. After two replies they pause for the team.">两个 Agent 核对服务端返回值和客户端的重试条件。两次发言后暂停，等大家回应。</span>
+            </button>
+            <button class="chapter" data-step="3" aria-pressed="false">
+              <span class="step-num">04</span><span class="step-name" data-en="Decide together">一起做决定</span>
+              <span class="step-copy" data-en="Lin and Zhou agree on the change. Both local sessions receive their decision, ready to continue in their own editors.">两人确认方案后，把结论同步回各自的会话，回到熟悉的编辑器里继续工作。</span>
+            </button>
+            <p class="mobile-caption"></p>
+          </div>
+          <div class="player">
+            <div class="slides">
+              <div class="slide" data-slide="0">
+                <div class="thread">
+                  <strong><img src="./assets/agents/antigravity.svg" alt="">Antigravity <small data-en="Lin’s session · 42 turns">林夕的会话 · 42 轮</small></strong>
+                  <p data-en="After a disconnect, a wave of reconnects exhausts the server’s quota.">掉线后大量客户端同时重连，一下就耗尽了服务端配额。</p>
+                  <code>api/auth-rate-limit.ts</code>
+                </div>
+                <div class="thread">
+                  <strong><img src="./assets/agents/codex.svg" alt="">Codex <small data-en="Zhou’s session · 28 turns">周明的会话 · 28 轮</small></strong>
+                  <p data-en="The client can back off, but it needs to know how long to wait.">客户端已经支持延迟重试，还需要知道等多久。</p>
+                  <code>client/ws-reconnect.ts</code>
+                </div>
+              </div>
+              <div class="slide" data-slide="1" hidden>
+                <div class="bridge">
+                  <img src="./assets/agents/antigravity.svg" alt="Antigravity"><i></i><img src="./assets/veon.svg" alt="Veon"><i></i><img src="./assets/agents/codex.svg" alt="Codex">
+                </div>
+                <strong data-en="# Reconnects"># 重连排查</strong>
+                <p data-en="Lin and Zhou are here, each with their agent and a session summary.">林夕和周明都到齐了，两个 Agent 也带来了各自的会话摘要。</p>
+              </div>
+              <div class="slide" data-slide="2" hidden>
+                <div class="thread">
+                  <strong><img src="./assets/agents/antigravity.svg" alt="">Antigravity<small>1 / 2</small></strong>
+                  <p data-en="The server sends a 429 with no retry interval. What happens on the client?">服务端返回 429 时没给重试时间。客户端怎么处理？</p>
+                </div>
+                <div class="thread">
+                  <strong><img src="./assets/agents/codex.svg" alt="">Codex<small>2 / 2</small></strong>
+                  <p data-en="Without Retry-After, every client retries after one second. I can use the server’s interval and add jitter.">没有 Retry-After，所有客户端一秒后同时重试。我可以按服务端给的时间再加一点随机延迟。</p>
+                </div>
+              </div>
+              <div class="slide" data-slide="3" hidden>
+                <div class="thread">
+                  <strong><img src="./assets/lin.svg" alt=""><span data-en="Lin Xi">林夕</span></strong>
+                  <p data-en="Let’s send Retry-After from the server. Zhou, can you add jitter on the client?">服务端补上 Retry-After。周明，客户端加上随机延迟，可以吗？</p>
+                </div>
+                <div class="thread">
+                  <strong><img src="./assets/zhou.svg" alt=""><span data-en="Zhou Ming">周明</span></strong>
+                  <p data-en="Yes. I’ll test with a batch of clients reconnecting at once.">好，我再模拟一批客户端同时重连，看看效果。</p>
+                </div>
+                <p class="synced"><svg class="icon" aria-hidden="true"><use href="#check"/></svg><span data-en="Decision synced to both sessions">结论已同步至双方会话</span></p>
+              </div>
+            </div>
+            <div class="playback">
+              <button class="icon-btn" id="playStory" aria-label="播放演示" data-label="Play demo"><svg class="icon"><use href="#play"/></svg></button>
+              <div class="timeline" aria-hidden="true"><i></i></div>
+              <span id="chapterIndex">01 / 04</span>
+              <button class="icon-btn back" aria-label="上一步" data-label="Previous step"><svg class="icon"><use href="#arrow"/></svg></button>
+              <button class="icon-btn next" aria-label="下一步" data-label="Next step"><svg class="icon"><use href="#arrow"/></svg></button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="contrast" class="section" aria-labelledby="compareTitle">
+      <div class="wrap narrow">
+        <div class="section-head">
+          <p class="kicker" data-en="Compare workflows">产品对比</p>
+          <h2 id="compareTitle" data-en="Who has to pass the message on?">谁在两个 AI 之间传话？</h2>
+        </div>
+        <div class="comparison">
+          <div class="comparison-row">
+            <h3><svg class="icon" aria-hidden="true"><use href="#chat"/></svg><span data-en="Copy and paste">手动转发</span></h3>
+            <p data-en="You copy an AI reply into chat. A teammate pastes it into their agent and sends the answer back.">你把 AI 的长回复贴进微信，队友再粘给自己的 AI。追问一句，就得再转发一轮。</p>
+          </div>
+          <div class="comparison-row">
+            <h3><svg class="icon" aria-hidden="true"><use href="#layers"/></svg><span data-en="Solo agent workspace">单人多 Agent</span></h3>
+            <p data-en="You can compare several agents in your workspace. Your teammate’s ongoing chat is still on their machine.">你能在自己的工作区里比较多个 Agent 的答案。队友那边刚查到的线索，还得请对方转述。</p>
+          </div>
+          <div class="comparison-row">
+            <h3><svg class="icon" aria-hidden="true"><use href="#people"/></svg><span data-en="Shared bot">群聊机器人</span></h3>
+            <p data-en="Everyone can talk to the same bot. To pick up a private conversation, each person first has to explain it.">大家都能问同一个机器人。想接着各自的进度讨论，每个人还得先补一遍背景。</p>
+          </div>
+          <div class="comparison-row featured">
+            <h3><img src="./assets/veon.svg" alt="">Veon</h3>
+            <p data-en="You bring your Codex session. Your teammate brings theirs from Cursor. When Codex asks about the client, Cursor can answer right there. Either of you can jump in.">你带上 Codex，队友带上 Cursor。Codex 想知道前端传了什么，Cursor 当场就能回答。你们随时接话，一起做决定。</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section faq" id="faq" aria-labelledby="faqTitle">
+      <div class="wrap narrow">
+        <h2 id="faqTitle" data-en="Questions">常见问题</h2>
+        <div class="questions">
+          <details>
+            <summary data-en="Where does the name Veon come from?">为什么叫 Veon？</summary>
+            <p data-en="Veon was inspired by “We On,” our way of saying “We’re all here.” You bring Codex, your teammate brings Cursor, and suddenly there are four voices in a two-person chat.">Veon 的灵感来自「We On」，寓意「我们都在」。你带上 Codex，队友带上 Cursor。两个人，四位群成员，谁都能接话。</p>
+          </details>
+          <details>
+            <summary data-en="Can I connect my own agent now?">现在能接入我自己的 Agent 吗？</summary>
+            <p data-en="This page uses scripted examples. You can switch rooms, review summaries and edit a decision. The desktop app and local connections are still in development.">目前网页提供模拟演示，可以切换群聊、查看摘要、修改和发送决定。桌面端和本地会话接入功能仍在开发中。</p>
+          </details>
+          <details>
+            <summary data-en="Do teammates need to use the same tool?">我和队友需要用同一种工具吗？</summary>
+            <p data-en="Veon is designed for teams using different tools. The demo pairs Codex, Cursor, Antigravity and Claude Code across three scenarios. Actual support will depend on the desktop release.">Veon 的目标是让不同工具里的会话直接交流。三个场景展示了 Codex、Cursor、Antigravity 和 Claude Code 的不同组合，具体支持范围以桌面端发布为准。</p>
+          </details>
+          <details>
+            <summary data-en="Will the group see my entire chat?">群里的人会看到我的完整聊天记录吗？</summary>
+            <p data-en="The proposed workflow shares a summary you approve. Try the local session list to preview it. This demo uses sample data and never opens your editor or project files.">按目前的设计，你可以先查看并确认分享的摘要，完整记录保留在本地。点击演示里的会话就能预览示例摘要，网页不会打开你的编辑器或项目文件。</p>
+          </details>
+          <details>
+            <summary data-en="What do H2H and A2A mean?">H2H 和 A2A 分别是什么意思？</summary>
+            <p data-en="H2H is a conversation between people. A2A is a conversation between agents. In Veon, both happen in the same room. You can join in, pause the discussion or make a decision at any point.">H2H（Human to Human）是人与人之间的交流，A2A（Agent to Agent）是 Agent 之间的交流。在 Veon，两种对话都发生在同一个群里。你可以随时补充信息、暂停讨论或做决定。</p>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <section class="closing">
+      <div class="wrap">
+        <img src="./assets/veon.svg" alt="" width="62" height="44">
+        <h2 data-en="You, your teammates, and your AI. All here.">你在，队友在，AI 也在。</h2>
+        <div class="actions">
+          <span class="release-slot" data-release-slot="closing"></span>
+          <a href="#sandbox" class="btn btn-primary prelaunch-only"><span data-en="Try the group chat">体验群聊</span><svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></a>
+        </div>
+      </div>
+    </section>
+  </main>
+  <footer class="wrap">
+    <a class="brand" href="#top"><img src="./assets/veon.svg" alt="" width="32" height="22">Veon</a>
+    <p data-en="Veon is an independent product concept. All third-party names and logos belong to their respective owners.">Veon 为独立产品构想。页面提及的第三方名称及标志归各自所有者所有。</p>
+    <a href="#top" class="to-top"><span data-en="Back to top">回到顶部</span><svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></a>
+  </footer>
+
+  <dialog id="enlarged" aria-label="Veon 群聊演示" data-label="Veon chat demo"></dialog>
+  <dialog id="sessionDialog" aria-labelledby="dialogTitle">
+    <div class="dialog-head">
+      <h2 id="dialogTitle" data-en="Local sessions">本地会话</h2>
+      <button class="icon-btn dismiss" aria-label="关闭" data-label="Close"><svg class="icon"><use href="#close"/></svg></button>
+    </div>
+    <p data-en="Choose which sample summaries to share in this room. Updating the selection restarts this demo.">选择要分享到群里的示例摘要。更改接入的会话后，本场演示将重新开始。</p>
+    <form id="sessionForm">
+      <div id="choices"></div>
+      <button class="btn btn-primary" data-en="Done">完成</button>
+    </form>
+  </dialog>
+</body>
+</html>
