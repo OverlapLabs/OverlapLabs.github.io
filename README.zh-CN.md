@@ -2,7 +2,7 @@
 
 # Veon 官网
 
-[Veon](https://github.com/Veon-We-All/Veon) 的中英文官网，包含一个可以动手体验的群聊演示。演示使用示例对话，全部在浏览器中运行。
+[Veon](https://github.com/OverlapLabs/Veon) 的中英文官网，包含一个可以动手体验的群聊演示。演示使用示例对话，全部在浏览器中运行。
 
 ## 本地体验
 

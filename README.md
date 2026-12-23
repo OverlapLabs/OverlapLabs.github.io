@@ -2,7 +2,7 @@
 
 # Veon website
 
-The bilingual landing page for [Veon](https://github.com/Veon-We-All/Veon) includes an interactive group chat. The demo uses sample conversations and runs entirely in the browser.
+The bilingual landing page for [Veon](https://github.com/OverlapLabs/Veon) includes an interactive group chat. The demo uses sample conversations and runs entirely in the browser.
 
 ## Try it locally
 
