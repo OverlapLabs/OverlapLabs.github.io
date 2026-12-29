@@ -4,6 +4,8 @@
 
 The bilingual landing page for [Veon](https://github.com/OverlapLabs/Veon) includes an interactive group chat. The demo uses sample conversations and runs entirely in the browser.
 
+Live site: https://overlaplabs.github.io/
+
 ## Try it locally
 
 1. Open [index.html](index.html) in a browser. No build step or API key is needed.
@@ -17,3 +19,7 @@ The bilingual landing page for [Veon](https://github.com/OverlapLabs/Veon) inclu
 - [releases.js](releases.js) controls desktop download links. Open `index.html?preview_download=1` to preview the buttons while downloads are disabled.
 
 [Commit guidelines](AGENTS.md)
+
+## License
+
+Licensed under the [Apache License 2.0](LICENSE) ([NOTICE](NOTICE)).

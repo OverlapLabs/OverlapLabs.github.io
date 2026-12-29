@@ -4,6 +4,8 @@
 
 [Veon](https://github.com/OverlapLabs/Veon) 的中英文官网，包含一个可以动手体验的群聊演示。演示使用示例对话，全部在浏览器中运行。
 
+线上官网：https://overlaplabs.github.io/
+
 ## 本地体验
 
 1. 用浏览器打开 [index.html](index.html)，无需构建或配置 API 密钥。
@@ -17,3 +19,7 @@
 - [releases.js](releases.js) 控制桌面端下载入口。下载尚未启用时，可打开 `index.html?preview_download=1` 预览按钮。
 
 [提交规范](AGENTS.md)
+
+## 开源协议
+
+本项目采用 [Apache License 2.0](LICENSE) 开源（第三方声明见 [NOTICE](NOTICE)）。
